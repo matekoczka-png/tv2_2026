@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TV2 Partneri Csomagajánlatok 2026</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- Alap beállítások és TV2 Színvilág --- */
+        :root {
+            --tv2-red: #D20000;      /* Jellegzetes TV2 piros */
+            --tv2-dark-red: #990000; /* Sötétebb árnyalat */
+            --dark-gray: #333333;    /* Szöveg és kiegészítők */
+            --light-bg: #f9f9f9;     /* Világos háttér */
+            --white: #ffffff;
+            --border-color: #e0e0e0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            color: var(--dark-gray);
+            background-color: var(--white);
+        }
+
+        h1, h2, h3, h4 {
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        h2 {
+            color: var(--tv2-red);
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            text-transform: uppercase;
+        }
+
+        /* Piros aláhúzás a címek alatt */
+        h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--tv2-red);
+            margin: 15px auto 30px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+
+        /* --- HERO Szekció (TV2 Stílus) --- */
+        .hero {
+            /* Elegáns piros gradiens háttér, stúdió hangulat */
+            background: linear-gradient(135deg, var(--tv2-red) 0%, var(--tv2-dark-red) 100%);
+            color: var(--white);
+            text-align: center;
+            padding: 100px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Finom háttér minta */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 25%),
+                              radial-gradient(circle at 80% 80%, rgba(255,255,255,0.1) 0%, transparent 25%);
+            opacity: 0.6;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            text-transform: uppercase;
+        }
+
+        .hero .subtitle {
+            font-size: 1.4rem;
+            font-weight: 400;
+            margin-bottom: 30px;
+            color: #f0f0f0;
+        }
+
+        .hero-benefits {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .hero-benefits li {
+            list-style: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-benefits i {
+            color: var(--white);
+            margin-right: 10px;
+            font-size: 1.2rem;
+            background: rgba(255,255,255,0.2);
+            padding: 8px;
+            border-radius: 50%;
+        }
+
+        /* --- Szekciók általános --- */
+        section {
+            padding: 70px 0;
+        }
+
+        section:nth-child(even) {
+            background-color: var(--light-bg);
+        }
+
+        /* --- Gyártók / Bizalom --- */
+        .producers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 40px;
+        }
+
+        .producer-card {
+            background: var(--white);
+            padding: 35px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-top: 5px solid var(--tv2-red); /* Piros felső szegély */
+        }
+
+        .producer-card h3 {
+            color: var(--dark-gray);
+            font-size: 1.4rem;
+        }
+
+        .producer-card i {
+            color: var(--tv2-red);
+            margin-right: 10px;
+        }
+
+        .role {
+            font-weight: 600;
+            color: var(--tv2-red);
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+        }
+
+        /* --- Miért mi? --- */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .benefit-item {
+            text-align: center;
+            padding: 20px;
+            background: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+        }
+
+        .benefit-item i {
+            font-size: 2.5rem;
+            color: var(--tv2-red); /* Ikonok pirosak */
+            margin-bottom: 20px;
+        }
+
+        /* --- Műsorkínálat --- */
+        .shows-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .show-card {
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border: 1px solid #eee;
+        }
+
+        .show-header {
+            background: var(--tv2-red); /* Piros fejléc */
+            color: var(--white);
+            padding: 25px 20px;
+            text-align: center;
+        }
+
+        .show-header i {
+            font-size: 2.2rem;
+            color: var(--white);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .show-body {
+            padding: 25px;
+        }
+
+        .show-meta {
+            font-size: 0.85rem;
+            color: var(--tv2-red);
+            margin-bottom: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* --- Árak és Formák --- */
+        .pricing-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .option-card {
+            flex: 1 1 300px;
+            background: var(--white);
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            text-align: center;
+            position: relative;
+        }
+
+        .option-card h3 {
+            color: var(--dark-gray);
+            min-height: 50px;
+        }
+        
+        .price-tag {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--tv2-red);
+            margin: 20px 0;
+            display: block;
+        }
+
+        .option-card ul li i {
+            color: var(--tv2-red);
+        }
+
+        /* Kiemelt opció */
+        .option-card.highlight {
+            border: 2px solid var(--tv2-red);
+            background: #fffafa; /* Nagyon halvány pirosas háttér */
+        }
+
+        .extras-box {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 8px;
+            margin-top: 40px;
+            border-left: 5px solid var(--dark-gray);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        /* --- Csomagok (Tiered Pricing) --- */
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            align-items: stretch;
+        }
+
+        .package-card {
+            background: var(--white);
+            border-radius: 8px;
+            padding: 40px 25px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #eee;
+        }
+
+        /* Feature kártya kiemelése */
+        .package-card.featured {
+            transform: scale(1.05);
+            border: 2px solid var(--tv2-red);
+            z-index: 1;
+            box-shadow: 0 10px 30px rgba(210, 0, 0, 0.15);
+        }
+
+        .package-card.featured::before {
+            content: 'LEGKERESETTEBB';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--tv2-red);
+            color: var(--white);
+            padding: 5px 15px;
+            font-weight: 700;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        .pkg-header h3 {
+            margin: 10px 0;
+            font-size: 1.3rem;
+        }
+
+        .pkg-header i {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: var(--dark-gray); /* Alap ikon szín */
+        }
+        
+        .bronze i { color: #cd7f32; }
+        .silver i { color: #9ea1a3; }
+        .gold i { color: var(--tv2-red); } /* Arany csomag ikonja most piros a TV2 miatt */
+        .platinum i { color: #444; }
+
+        .pkg-price {
+            margin: 25px 0;
+            padding: 20px 0;
+            border-top: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+        }
+
+        .pkg-price .old-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 0.95rem;
+            display: block;
+        }
+
+        .pkg-price .new-price {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--tv2-red);
+        }
+
+        .pkg-price .discount {
+            color: var(--dark-gray);
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: block;
+            margin-top: 5px;
+        }
+
+        .pkg-features {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 0; /* Gombok kivétele miatt */
+            flex-grow: 1;
+            padding-top: 10px;
+        }
+
+        .pkg-features li {
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed #eee;
+            font-size: 0.95rem;
+        }
+        
+        .pkg-features li:last-child {
+            border-bottom: none;
+        }
+
+        .pkg-features li i {
+            color: var(--tv2-red);
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+
+        /* --- Footer / Contact --- */
+        footer {
+            background: #1a1a1a; /* Sötét footer */
+            color: var(--white);
+            padding: 60px 20px;
+            text-align: center;
+            border-top: 5px solid var(--tv2-red);
+        }
+
+        .contact-box {
+            background: rgba(255,255,255,0.05);
+            padding: 40px;
+            border-radius: 8px;
+            display: inline-block;
+            margin-top: 30px;
+            border: 1px solid #333;
+        }
+
+        .contact-info a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            display: block;
+            margin: 12px 0;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+
+        .contact-info a:hover {
+            color: var(--tv2-red);
+        }
+
+        .contact-info i {
+            color: var(--tv2-red);
+            margin-right: 10px;
+            width: 25px;
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .hero .subtitle { font-size: 1.1rem; }
+            .producers-grid { grid-template-columns: 1fr; }
+            .package-card.featured { transform: scale(1); margin: 20px 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-content container">
+            <h1>2026-OS PARTNERI CSOMAGAJÁNLATOK</h1>
+            <p class="subtitle">PRÉMIUM TARTALOMMARKETING A TV2 CSOPORT CSATORNÁIN</p>
+            <ul class="hero-benefits">
+                <li><i class="fas fa-check"></i>Országos elérés</li>
+                <li><i class="fas fa-check"></i>Szakértői pozicionálás</li>
+                <li><i class="fas fa-check"></i>Hiteles történetmesélés</li>
+            </ul>
+        </div>
+    </header>
+
+    <section id="gyartok">
+        <div class="container">
+            <h2>A minőség garanciája: A gyártók</h2>
+            <p style="text-align: center; margin-bottom: 40px; max-width: 800px; margin-left: auto; margin-right: auto;">
+                Műsoraink mögött <strong>másfél évtizedes</strong> televíziós és kommunikációs tapasztalat áll. A produkciók sikerét két szakember és cégeik szoros együttműködése biztosítja.
+            </p>
+            
+            <div class="producers-grid">
+                <div class="producer-card">
+                    <h3><i class="fas fa-video"></i> Babai János</h3>
+                    <p class="role">Star Hungary Production Kft. - Televíziós producer</p>
+                    <p>Korábban számos kereskedelmi csatorna főszerkesztője. Olyan sikeres, évek óta futó brandek fűződnek a nevéhez, mint Az Álomotthon vagy a Sikeres leszek. Szakmai múltja a garancia a professzionális, nézőbarát kivitelezésre és a magas technikai színvonalra.</p>
+                </div>
+                <div class="producer-card">
+                    <h3><i class="fas fa-bullhorn"></i> Koczka Máté</h3>
+                    <p class="role">Cube-Élmény Kft. - PR-szakember</p>
+                    <p>Korábbi televíziós szerkesztő. Feladata, hogy partnereink üzenetei ne csak „szép képek” legyenek, hanem hatékony PR-eszközként működjenek: építsék a márkát, növeljék a bizalmat és támogassák az értékesítést.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="miert-mi">
+        <div class="container">
+            <h2>Miért érdemes velünk dolgozni?</h2>
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <i class="fas fa-broadcast-tower"></i>
+                    <h4>Országos & Multiplatform</h4>
+                    <p>TV2 és SuperTV2 elérés, plusz erős online utóélet (TV2 Play, YouTube) a tartós jelenlétért.</p>
+                </div>
+                <div class="benefit-item">
+                    <i class="fas fa-handshake"></i>
+                    <h4>Bizalomépítés</h4>
+                    <p>A reklámkerülő nézőknek hiteles szakértői riportokat kínálunk, amelyek a megoldást mutatják be.</p>
+                </div>
+                <div class="benefit-item">
+                    <i class="fas fa-recycle"></i>
+                    <h4>Tartós érték</h4>
+                    <p>A kész videóanyagokat átadjuk, így azok szabadon felhasználhatók a cége saját csatornáin.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="musorkinalat">
+        <div class="container">
+            <h2>2026-os Tematikus Műsorkínálatunk</h2>
+            <div class="shows-grid">
+                <div class="show-card">
+                    <div class="show-header">
+                        <i class="fas fa-plane-departure"></i>
+                        <h3>Az Utazó</h3>
+                    </div>
+                    <div class="show-body">
+                        <p class="show-meta">Indulás: 2026. március</p>
+                        <p>A turizmus és élmények magazinja. Belföldi és külföldi úti célok, életérzés, wellness és kultúra.</p>
+                    </div>
+                </div>
+                <div class="show-card">
+                    <div class="show-header">
+                        <i class="fas fa-home"></i>
+                        <h3>Az Álomotthon</h3>
+                    </div>
+                    <div class="show-body">
+                        <p class="show-meta">Indulás: 2026. április</p>
+                        <p>Az építkezők és felújítók bibliája. A telek kiválasztásától a kulcsátadásig. Célcsoport: Építkezők, családok.</p>
+                    </div>
+                </div>
+                <div class="show-card">
+                    <div class="show-header">
+                        <i class="fas fa-briefcase"></i>
+                        <h3>Sikeres leszek</h3>
+                    </div>
+                    <div class="show-body">
+                        <p class="show-meta">Indulás: 2026. június</p>
+                        <p>Az álláskeresők és karrierépítők műsora. Employer branding, toborzás és HR tippek.</p>
+                    </div>
+                </div>
+                <div class="show-card">
+                    <div class="show-header">
+                        <i class="fas fa-truck-moving"></i>
+                        <h3>Göröngyös Utakon</h3>
+                    </div>
+                    <div class="show-body">
+                        <p class="show-meta">Indulás: 2026. július</p>
+                        <p>A logisztika világa. Betekintés a gazdaság vérkeringésébe: szállítmányozás, raktárak, technológia.</p>
+                    </div>
+                </div>
+                <div class="show-card">
+                    <div class="show-header">
+                        <i class="fas fa-gift"></i>
+                        <h3>Boldog karácsonyt</h3>
+                    </div>
+                    <div class="show-body">
+                        <p class="show-meta">Indulás: 2026. november</p>
+                        <p>Ünnepi magazin a legfontosabb kereskedelmi időszakban. Ajándékötletek, inspiráció a döntések előtt.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="arak-formak">
+        <div class="container">
+            <h2>Árak és Megjelenési Formák</h2>
+            <p style="text-align: center; margin-bottom: 30px;">Egységes árazás mind az öt műsor esetében a 2026-os évre.</p>
+            <div class="pricing-options">
+                <div class="option-card">
+                    <h3>1. Klasszikus Riport</h3>
+                    <p>Szakértői interjú vagy cégbemutató külső helyszínen.</p>
+                    <span class="price-tag">400.000 Ft + ÁFA / adás</span>
+                    <ul style="text-align: left; list-style: none;">
+                        <li><i class="fas fa-check"></i> 1 db 3 perces vágott anyag</li>
+                        <li><i class="fas fa-check"></i> 2 db 5 mp támogatói szpot</li>
+                    </ul>
+                </div>
+                <div class="option-card highlight">
+                    <h3>2. Kiemelt "Rovat Támogató"</h3>
+                    <p>Domináns jelenlét: külön blokk, saját szignállal.</p>
+                    <span class="price-tag" style="font-size: 1.8rem;">500.000 Ft + ÁFA / adás</span>
+                    <ul style="text-align: left; list-style: none;">
+                        <li><i class="fas fa-check"></i> 1 db 4 perces, bővebb riport</li>
+                        <li><i class="fas fa-check"></i> 4 db 5 mp támogatói szpot</li>
+                    </ul>
+                </div>
+                <div class="option-card">
+                    <h3>3. "Promó" Kampány</h3>
+                    <p>Sulykoló jellegű beharangozó a TV2-n.</p>
+                    <span class="price-tag">150.000 Ft + ÁFA / hét</span>
+                    <ul style="text-align: left; list-style: none;">
+                        <li><i class="fas fa-check"></i> Hétvégi programajánló</li>
+                        <li><i class="fas fa-check"></i> Többször fut a héten logóval</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="extras-box">
+                <h4>Technikai Információk & Extrák</h4>
+                <p><strong>YouTube Különkiadás (Direkt marketing):</strong> 16 perces online különkiadás, kötetlen, reklámjellegű bemutató. Ár: 150.000 Ft + ÁFA (TV-s csomag mellé).</p>
+                <p style="margin-top: 10px; font-size: 0.9rem; color: #666;"><em>Szpot gyártási költség: 50.000 Ft + ÁFA. Budapesten kívül útiköltséget számítunk fel. Fizetés: 50% előleg.</em></p>
+            </div>
+        </div>
+    </section>
+
+    <section id="csomagok">
+        <div class="container">
+            <h2>2026-os Partneri Csomagajánlatok</h2>
+            <p style="text-align: center; margin-bottom: 40px; font-size: 1.1rem;">Tervezzen előre és érjen el jelentős megtakarítást! A riportok szabadon felhasználhatók az év során.</p>
+            
+            <div class="packages-grid">
+                <div class="package-card bronze">
+                    <div class="pkg-header">
+                        <i class="fas fa-medal"></i>
+                        <h3>BRONZ CSOMAG</h3>
+                        <p style="font-size: 0.9rem;">Ideális kampányszerű kommunikációhoz.</p>
+                    </div>
+                    <div class="pkg-price">
+                        <span class="old-price">1.200.000 Ft</span>
+                        <span class="new-price">1.140.000 Ft</span>
+                        <span class="discount">+ ÁFA (5% kedvezmény)</span>
+                    </div>
+                    <ul class="pkg-features">
+                        <li><i class="fas fa-check"></i> 3 db 3 perces riport</li>
+                        <li><i class="fas fa-check"></i> 6 db támogatói szpot</li>
+                        <li><i class="fas fa-times" style="color:#ccc"></i> Nincs YouTube különkiadás</li>
+                    </ul>
+                </div>
+
+                 <div class="package-card silver">
+                    <div class="pkg-header">
+                        <i class="fas fa-medal"></i>
+                        <h3>EZÜST CSOMAG</h3>
+                        <p style="font-size: 0.9rem;">Rendszeres jelenlét az év kiemelt időszakaiban.</p>
+                    </div>
+                    <div class="pkg-price">
+                        <span class="old-price">3.200.000 Ft</span>
+                        <span class="new-price">2.720.000 Ft</span>
+                        <span class="discount">+ ÁFA (15% kedvezmény)</span>
+                    </div>
+                    <ul class="pkg-features">
+                        <li><i class="fas fa-check"></i> 8 db 3 perces riport</li>
+                        <li><i class="fas fa-check"></i> 16 db támogatói szpot</li>
+                        <li><i class="fas fa-times" style="color:#ccc"></i> Nincs YouTube különkiadás</li>
+                    </ul>
+                </div>
+
+                 <div class="package-card gold featured">
+                    <div class="pkg-header">
+                        <i class="fas fa-trophy"></i>
+                        <h3>ARANY CSOMAG</h3>
+                        <p style="font-size: 0.9rem;">Havi rendszerességű, folyamatos kommunikáció.</p>
+                    </div>
+                    <div class="pkg-price">
+                        <span class="old-price">4.800.000 Ft</span>
+                        <span class="new-price">3.840.000 Ft</span>
+                        <span class="discount" style="font-size: 1rem; color: var(--tv2-red);">+ ÁFA (20% KEDVEZMÉNY!)</span>
+                        <p style="font-size: 0.85rem; color: #444; font-weight: bold; margin-top:5px;">Közel 1 millió Ft megtakarítás!</p>
+                    </div>
+                    <ul class="pkg-features">
+                        <li><i class="fas fa-check"></i> 12 db 3 perces riport</li>
+                        <li><i class="fas fa-check"></i> 24 db támogatói szpot</li>
+                        <li><i class="fas fa-star"></i> Kiemelt ügyfélkezelés</li>
+                    </ul>
+                </div>
+
+                 <div class="package-card platinum">
+                    <div class="pkg-header">
+                        <i class="far fa-gem"></i>
+                        <h3>PLATINA PARTNER</h3>
+                        <p style="font-size: 0.9rem;">Stratégiai együttműködés piacvezetőknek.</p>
+                    </div>
+                    <div class="pkg-price">
+                        <span class="old-price">8.000.000 Ft</span>
+                        <span class="new-price">5.600.000 Ft</span>
+                        <span class="discount">+ ÁFA (30% kedvezmény)</span>
+                    </div>
+                    <ul class="pkg-features">
+                        <li><i class="fas fa-check"></i> 20 db 3 perces riport</li>
+                        <li><i class="fas fa-check"></i> 40 db támogatói szpot</li>
+                        <li style="background: #f9f9f9; border: none; font-weight: 600;"><i class="fas fa-gift"></i> AJÁNDÉK: 1 db 16 perces YouTube különkiadás.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="kapcsolat">
+        <div class="container">
+            <h2>Lépjen velünk kapcsolatba!</h2>
+            <p>Kizárólagos hirdetési kapcsolat és menedzsment</p>
+            
+            <div class="contact-box">
+                <h3 style="margin-bottom: 5px;">Koczka Máté</h3>
+                <p style="font-size: 0.9rem; margin-bottom: 20px;">Producer, Kommunikációs szakember | Cube-Élmény Kft.</p>
+                <div class="contact-info">
+                    <a href="tel:+36203110122"><i class="fas fa-phone-alt"></i> +36 20 311 01 22</a>
+                    <a href="mailto:mate.koczka@gmail.com"><i class="fas fa-envelope"></i> mate.koczka@gmail.com</a>
+                    <a href="mailto:mate@akoczka.com"><i class="fas fa-envelope"></i> mate@akoczka.com</a>
+                    <a href="http://www.akoczka.com" target="_blank"><i class="fas fa-globe"></i> www.akoczka.com</a>
+                </div>
+            </div>
+            <p style="margin-top: 50px; font-size: 0.8rem; opacity: 0.5;">© 2026 Cube-Élmény Kft. & Star Hungary Production Kft. Minden jog fenntartva.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
